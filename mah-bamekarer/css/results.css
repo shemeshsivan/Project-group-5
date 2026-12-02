@@ -1,0 +1,183 @@
+/* =========================================================
+   results.css – עמוד תוצאות המתכונים
+   ========================================================= */
+
+/* סיכום החיפוש */
+.search-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0;
+}
+
+/* הסבר אחוז ההתאמה */
+.match-explain {
+  background-color: var(--color-mustard-light);
+  border: 2px solid var(--color-mustard);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.match-explain h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-sm);
+}
+
+.formula {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+  text-align: center;
+}
+
+.match-explain ul {
+  margin: 0;
+  padding-right: var(--space-lg);
+}
+
+/* פריסה: סרגל סינון צר + אזור תוצאות רחב */
+.results-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* ---------- סרגל הסינון ---------- */
+
+.filters h2 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.filters-note {
+  margin-bottom: var(--space-md);
+}
+
+.check-list-column {
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.range-group input[type="range"] {
+  width: 100%;
+}
+
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.range-value {
+  font-weight: 700;
+  color: var(--color-orange);
+  font-size: 0.95rem;
+}
+
+/* ---------- אזור התוצאות ---------- */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.results-header h2 {
+  margin: 0;
+}
+
+.results-count {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* כפתור שמירה (לב) */
+.save-btn {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-orange);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-orange);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-btn:hover {
+  background-color: var(--color-orange-light);
+}
+
+/* כפתור לב של מתכון שמור (class="save-btn saved") */
+.save-btn.saved {
+  background-color: var(--color-orange);
+  color: #fff;
+}
+
+/* ---------- הצעות קרובות – מופרדות ויזואלית מהתוצאות הראשיות ---------- */
+.near-results {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 3px dashed var(--color-border);
+}
+
+.near-note {
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.near-card {
+  background-color: #FCFCFC;
+}
+
+.near-card img {
+  opacity: 0.85;
+}
+
+/* רשת התוצאות צרה יותר בגלל סרגל הסינון – 3 עמודות במסך רחב, 2 במסך בינוני */
+@media (max-width: 1100px) {
+  .results-area .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* נייד/טאבלט: הסינון עובר מעל התוצאות */
+@media (max-width: 900px) {
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .results-area .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-summary .btn {
+    width: 100%;
+  }
+}
+
+/* תגיות הסיכום נבנות ע"י results.js בתוך span – מסדרים אותן בשורה */
+.summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>התחברות | מה במקרר?</title>
+  <!-- גופן Rubik מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <!-- JavaScript חיצוני; defer = הקוד ירוץ אחרי שכל ה-HTML נטען -->
+  <script src="js/common.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+  <!-- בעמוד ההתחברות אין תפריט ניווט – המשתמש עוד לא מחובר -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="">
+        מה במקרר?
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="login-intro">
+        <h1>מה מבשלים היום ממה שכבר יש בבית?</h1>
+        <p>בוחרים את המרכיבים שיש לכם במקרר ובמזווה, ומקבלים מתכונים שאפשר להכין עכשיו – בלי לצאת לקניות ובלי לזרוק אוכל.</p>
+      </section>
+
+      <div class="auth-grid">
+
+        <!-- ===== טופס התחברות ===== -->
+        <section class="card auth-card" aria-labelledby="login-title">
+          <h2 id="login-title">התחברות</h2>
+          <!-- novalidate: הבדיקות נעשות ב-JavaScript (js/login.js) ולא ע"י הדפדפן -->
+          <form id="login-form" action="home.html" method="post" novalidate>
+            <div class="form-group">
+              <label for="login-email">כתובת דוא"ל</label>
+              <input type="email" id="login-email" name="email" placeholder="name@example.com" required>
+              <span class="form-error" id="login-email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">סיסמה</label>
+              <!-- שדה סיסמה + כפתור הצגה/הסתרה -->
+              <div class="password-field">
+                <input type="password" id="login-password" name="password" required>
+                <button type="button" class="toggle-password" id="login-password-toggle" aria-label="הצגת הסיסמה">👁️</button>
+              </div>
+              <span class="form-error" id="login-password-error"></span>
+            </div>
+
+            <div class="form-row">
+              <label class="remember">
+                <input type="checkbox" name="remember"> זכרו אותי
+              </label>
+              <a href="#login-title" class="forgot-link">שכחתי סיסמה</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">התחברות</button>
+            <!-- משוב על התחברות מוצלחת (מוצג ע"י js/login.js) -->
+            <p class="form-success" id="login-success"></p>
+          </form>
+        </section>
+
+        <!-- ===== טופס הרשמה ===== -->
+        <section class="card auth-card" aria-labelledby="register-title">
+          <h2 id="register-title">יצירת חשבון חדש</h2>
+          <form id="register-form" action="home.html" method="post" novalidate>
+            <div class="form-group">
+              <label for="reg-name">שם מלא</label>
+              <input type="text" id="reg-name" name="fullname" required>
+              <span class="form-error" id="reg-name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">כתובת דוא"ל</label>
+              <input type="email" id="reg-email" name="email" placeholder="name@example.com" required>
+              <span class="form-error" id="reg-email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">סיסמה</label>
+              <div class="password-field">
+                <input type="password" id="reg-password" name="password" required>
+                <button type="button" class="toggle-password" id="reg-password-toggle" aria-label="הצגת הסיסמה">👁️</button>
+              </div>
+              <!-- כללי הסיסמה – מסומנים ב-✓ בזמן ההקלדה (js/login.js) -->
+              <ul class="password-rules">
+                <li id="rule-length">○ לפחות 8 תווים</li>
+                <li id="rule-letter">○ לפחות אות אחת</li>
+                <li id="rule-digit">○ לפחות ספרה אחת</li>
+              </ul>
+              <span class="form-error" id="reg-password-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password-confirm">אימות סיסמה</label>
+              <input type="password" id="reg-password-confirm" name="passwordConfirm" required>
+              <span class="form-error" id="reg-confirm-error"></span>
+            </div>
+
+            <!-- העדפות תזונתיות כבר בהרשמה – נשמרות בפרופיל ומשמשות בכל חיפוש -->
+            <fieldset>
+              <legend>העדפות תזונתיות (לא חובה)</legend>
+              <div class="check-list">
+                <label><input type="checkbox" name="diet" value="vegetarian"> צמחוני</label>
+                <label><input type="checkbox" name="diet" value="vegan"> טבעוני</label>
+                <label><input type="checkbox" name="diet" value="gluten-free"> ללא גלוטן</label>
+                <label><input type="checkbox" name="diet" value="dairy-free"> ללא חלב</label>
+                <label><input type="checkbox" name="diet" value="kosher"> כשר</label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-secondary btn-block">יצירת חשבון</button>
+            <p class="form-success" id="register-success"></p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== אזור תחתון (רכיב משותף) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>מה במקרר? – מבשלים ממה שיש, זורקים פחות</p>
+      <p>&copy; 2026 מאיה נאור, סיון שמש, ליאל בליה</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>המועדפים והפרופיל שלי | מה במקרר?</title>
+  <!-- גופן Rubik מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <!-- JavaScript חיצוני; defer = הקוד ירוץ אחרי שכל ה-HTML נטען -->
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== כותרת עליונה ותפריט ניווט (רכיב משותף) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="home.html">
+        <img src="images/logo.svg" alt="">
+        מה במקרר?
+      </a>
+      <!-- כפתור ההמבורגר – מוצג רק בנייד, פותח וסוגר את התפריט (js/common.js) -->
+      <button type="button" class="menu-button" id="menu-button" aria-label="פתיחת התפריט">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html">חיפוש מתכונים</a></li>
+          <li><a href="results.html">תוצאות אחרונות</a></li>
+          <li><a href="profile.html" aria-current="page">המועדפים והפרופיל שלי</a></li>
+          <li><a href="index.html" class="nav-logout" id="logout-link">התנתקות</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="profile-header card">
+        <div class="avatar" id="profile-avatar">א</div>
+        <div>
+          <h1 class="page-title" id="profile-name">אורח</h1>
+          <p class="profile-email" id="profile-email"></p>
+        </div>
+      </section>
+
+      <div class="profile-layout">
+
+        <!-- ===== מתכונים שמורים ===== -->
+        <section class="saved" aria-labelledby="saved-title">
+          <div class="section-head">
+            <h2 id="saved-title">המתכונים השמורים שלי</h2>
+            <p class="saved-count" id="saved-count"></p>
+          </div>
+
+          <div class="recipe-grid saved-grid" id="saved-grid">
+            <!-- הכרטיסים נבנים ע"י js/profile.js מתוך רשימת המועדפים -->
+          </div>
+
+          <!-- מצב ריק – מוצג ע"י js/profile.js כשאין מתכונים שמורים -->
+          <p class="empty-message" id="saved-empty">
+            עוד לא שמרתם מתכונים. <a href="home.html">חפשו מתכון</a> ולחצו על הלב כדי לשמור אותו כאן.
+          </p>
+        </section>
+
+        <!-- ===== הגדרות פרופיל: העדפות תזונתיות ===== -->
+        <aside class="card preferences" aria-labelledby="pref-title">
+          <h2 id="pref-title">ההעדפות שלי</h2>
+          <p class="form-hint">ההעדפות יסומנו אוטומטית בכל חיפוש חדש ויישלחו לשרת יחד עם המרכיבים, כך שיוצגו רק מתכונים מתאימים.</p>
+
+          <form id="preferences-form" action="profile.html" method="post">
+            <fieldset>
+              <legend>העדפות תזונתיות</legend>
+              <div class="check-list check-list-column">
+                <label><input type="checkbox" name="diet" value="vegetarian"> צמחוני</label>
+                <label><input type="checkbox" name="diet" value="vegan"> טבעוני</label>
+                <label><input type="checkbox" name="diet" value="gluten-free"> ללא גלוטן</label>
+                <label><input type="checkbox" name="diet" value="dairy-free"> ללא חלב</label>
+                <label><input type="checkbox" name="diet" value="kosher"> כשר</label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="default-meal">ארוחה מועדפת לחיפוש</label>
+              <select id="default-meal" name="defaultMeal">
+                <option value="any">לא משנה</option>
+                <option value="breakfast">בוקר</option>
+                <option value="lunch">צהריים</option>
+                <option value="dinner">ערב</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">שמירת העדפות</button>
+            <!-- הודעת הצלחה – מוצגת ע"י js/profile.js לאחר שמירה -->
+            <p class="success-message" id="pref-success">✓ ההעדפות נשמרו</p>
+          </form>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== אזור תחתון (רכיב משותף) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>מה במקרר? – מבשלים ממה שיש, זורקים פחות</p>
+      <p>&copy; 2026 מאיה נאור, סיון שמש, ליאל בליה</p>
+    </div>
+  </footer>
+</body>
+</html>

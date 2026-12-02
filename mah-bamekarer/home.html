@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חיפוש מתכונים | מה במקרר?</title>
+  <!-- גופן Rubik מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <!-- JavaScript חיצוני; defer = הקוד ירוץ אחרי שכל ה-HTML נטען -->
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== כותרת עליונה ותפריט ניווט (רכיב משותף) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="home.html">
+        <img src="images/logo.svg" alt="">
+        מה במקרר?
+      </a>
+      <!-- כפתור ההמבורגר – מוצג רק בנייד, פותח וסוגר את התפריט (js/common.js) -->
+      <button type="button" class="menu-button" id="menu-button" aria-label="פתיחת התפריט">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" aria-current="page">חיפוש מתכונים</a></li>
+          <li><a href="results.html">תוצאות אחרונות</a></li>
+          <li><a href="profile.html">המועדפים והפרופיל שלי</a></li>
+          <li><a href="index.html" class="nav-logout" id="logout-link">התנתקות</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="hero">
+        <h1>שלום, <span id="user-name">אורח</span>! מה יש לך במקרר היום?</h1>
+        <p class="page-subtitle">בחרו את המרכיבים שיש בבית, ונמצא לכם מתכונים שאפשר להכין עכשיו.</p>
+      </section>
+
+      <!-- ===== טופס השירות המרכזי =====
+           המרכיבים, סוג הארוחה, סגנון המנה וההעדפות התזונתיות נשלחים יחד בבקשת החיפוש (js/home.js) -->
+      <form id="search-form" class="card search-form" action="results.html" method="get" novalidate>
+
+        <!-- שלב 1: מרכיבים -->
+        <section class="form-step" aria-labelledby="step1-title">
+          <h2 id="step1-title"><span class="step-num">1</span> אילו מרכיבים יש לכם?</h2>
+
+          <div class="form-group">
+            <label for="ingredient-input">חיפוש מרכיב</label>
+            <div class="ingredient-search">
+              <!-- השלמה אוטומטית: datalist מציע רק מרכיבים מהקטלוג (החלטה 1 בחלק א') -->
+              <input type="text" id="ingredient-input" list="ingredients-list" placeholder="לדוגמה: עגבנייה" autocomplete="off">
+              <button type="button" id="add-ingredient-btn" class="btn btn-secondary">הוספה</button>
+            </div>
+            <small class="form-hint">התחילו להקליד ובחרו מרכיב מהרשימה. אותיות בעברית בלבד.</small>
+            <span class="form-error" id="ingredient-error"></span>
+
+            <datalist id="ingredients-list">
+              <!-- האפשרויות נבנות ע"י js/home.js מתוך קטלוג המרכיבים (data.js) -->
+            </datalist>
+          </div>
+
+          <!-- רשימת המרכיבים שנבחרו – נבנית ומתעדכנת ע"י JavaScript (DOM) -->
+          <div class="selected-box">
+            <p class="diet-note" id="diet-note"></p>
+            <p class="field-label">המרכיבים שלי (<span id="selected-count">0</span>):</p>
+            <ul class="selected-list" id="selected-list"></ul>
+          </div>
+
+          <p class="field-label">או בחרו מהמרכיבים הנפוצים:</p>
+          <ul class="chips" id="common-chips">
+            <!-- הכפתורים נבנים ע"י js/home.js מתוך רשימת המרכיבים הנפוצים -->
+          </ul>
+        </section>
+
+        <!-- שלב 2: סוג ארוחה וסגנון מנה -->
+        <section class="form-step" aria-labelledby="step2-title">
+          <h2 id="step2-title"><span class="step-num">2</span> לאיזו ארוחה?</h2>
+
+          <div class="options-grid">
+            <fieldset>
+              <legend>סוג ארוחה</legend>
+              <div class="check-list">
+                <label><input type="radio" name="meal" value="any" checked> לא משנה</label>
+                <label><input type="radio" name="meal" value="breakfast"> בוקר</label>
+                <label><input type="radio" name="meal" value="lunch"> צהריים</label>
+                <label><input type="radio" name="meal" value="dinner"> ערב</label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="dish-style">סגנון מנה</label>
+              <select id="dish-style" name="style">
+                <option value="any">כל הסגנונות</option>
+                <option value="quick">מהיר (עד 20 דקות)</option>
+                <option value="light">קליל</option>
+                <option value="home">ביתי ומשביע</option>
+                <option value="baked">מאפה / אפוי</option>
+                <option value="soup">מרק</option>
+                <option value="salad">סלט</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- שלב 3: העדפות תזונתיות – נטענות מהפרופיל ונשלחות כחלק מהחיפוש -->
+        <section class="form-step" aria-labelledby="step3-title">
+          <h2 id="step3-title"><span class="step-num">3</span> העדפות תזונתיות</h2>
+          <fieldset>
+            <legend>מסומן לפי הפרופיל שלך – אפשר לשנות לחיפוש הזה</legend>
+            <div class="check-list">
+              <label><input type="checkbox" name="diet" value="vegetarian"> צמחוני</label>
+              <label><input type="checkbox" name="diet" value="vegan"> טבעוני</label>
+              <label><input type="checkbox" name="diet" value="gluten-free"> ללא גלוטן</label>
+              <label><input type="checkbox" name="diet" value="dairy-free"> ללא חלב</label>
+              <label><input type="checkbox" name="diet" value="kosher"> כשר</label>
+            </div>
+          </fieldset>
+          <p class="form-hint">לשינוי קבוע של ההעדפות: <a href="profile.html">עריכת הפרופיל</a></p>
+        </section>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary btn-large">מה אפשר להכין?</button>
+          <p class="form-hint">נציג מתכונים שיש לכם לפחות 70% מהמרכיבים שלהם.</p>
+        </div>
+      </form>
+
+      <!-- ===== הסבר: איך מחושב אחוז ההתאמה ===== -->
+      <section class="how-it-works" aria-labelledby="how-title">
+        <h2 id="how-title">איך מחושב אחוז ההתאמה?</h2>
+        <ol class="how-steps">
+          <li>
+            <span class="how-num">1</span>
+            <strong>סופרים רק מרכיבים עיקריים.</strong>
+            מרכיבי יסוד כמו מלח, שמן, מים ותבלינים לא נספרים – אנחנו מניחים שיש אותם בכל מטבח.
+          </li>
+          <li>
+            <span class="how-num">2</span>
+            <strong>אחוז התאמה = מרכיבים שיש לך ÷ כל המרכיבים העיקריים במתכון.</strong>
+            לדוגמה: יש לך 3 מתוך 4 מרכיבים ← 75%.
+          </li>
+          <li>
+            <span class="how-num">3</span>
+            <strong>מוצגים מתכונים עם 70% התאמה ומעלה.</strong>
+            ליד כל אחד מסומן מה חסר. אם יש פחות מ-3 כאלה, נציג בנפרד עד 3 הצעות קרובות.
+          </li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== אזור תחתון (רכיב משותף) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>מה במקרר? – מבשלים ממה שיש, זורקים פחות</p>
+      <p>&copy; 2026 מאיה נאור, סיון שמש, ליאל בליה</p>
+    </div>
+  </footer>
+</body>
+</html>

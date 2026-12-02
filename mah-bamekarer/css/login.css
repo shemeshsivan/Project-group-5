@@ -1,0 +1,103 @@
+/* =========================================================
+   login.css – עמוד התחברות והרשמה
+   ========================================================= */
+
+.login-intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-xl);
+}
+
+.login-intro h1 {
+  color: var(--color-orange);
+}
+
+.login-intro p {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+/* שני הטפסים זה לצד זה במחשב */
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  max-width: 960px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.auth-card {
+  border-top: 6px solid var(--color-orange);
+}
+
+.auth-card:last-child {
+  border-top-color: var(--color-green);
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 0.95rem;
+}
+
+/* נייד: הטפסים אחד מתחת לשני */
+@media (max-width: 768px) {
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- שדה סיסמה עם כפתור הצגה/הסתרה ---------- */
+/* שדה הסיסמה והכפתור באותה שורה (Flexbox) */
+.password-field {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.password-field input {
+  flex: 1;
+}
+
+.toggle-password {
+  width: 48px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  background-color: var(--color-orange-light);
+}
+
+/* ---------- כללי הסיסמה ---------- */
+.password-rules {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* כלל שהתקיים (המחלקה met נוספת ע"י JavaScript) */
+.password-rules li.met {
+  color: var(--color-green);
+  font-weight: 600;
+}
+

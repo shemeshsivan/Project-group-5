@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פרטי מתכון | מה במקרר?</title>
+  <!-- גופן Rubik מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipe.css">
+  <!-- JavaScript חיצוני; defer = הקוד ירוץ אחרי שכל ה-HTML נטען -->
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/recipe.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== כותרת עליונה ותפריט ניווט (רכיב משותף) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="home.html">
+        <img src="images/logo.svg" alt="">
+        מה במקרר?
+      </a>
+      <!-- כפתור ההמבורגר – מוצג רק בנייד, פותח וסוגר את התפריט (js/common.js) -->
+      <button type="button" class="menu-button" id="menu-button" aria-label="פתיחת התפריט">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html">חיפוש מתכונים</a></li>
+          <li><a href="results.html">תוצאות אחרונות</a></li>
+          <li><a href="profile.html">המועדפים והפרופיל שלי</a></li>
+          <li><a href="index.html" class="nav-logout" id="logout-link">התנתקות</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- תבנית עמוד המתכון: התוכן נכתב ע"י js/recipe.js לפי המזהה בכתובת (recipe.html?id=2) -->
+
+      <!-- פירורי לחם: מיקום המשתמש באתר -->
+      <nav class="breadcrumbs" aria-label="מיקום בעמוד">
+        <a href="home.html">חיפוש</a> ›
+        <a href="results.html">תוצאות</a> ›
+        <span aria-current="page" id="breadcrumb-current"></span>
+      </nav>
+
+      <!-- הודעה כשהמתכון לא נמצא (מזהה שגוי או חסר) -->
+      <p class="empty-message" id="recipe-not-found">
+        לא מצאנו את המתכון המבוקש. <a href="results.html">חזרה לתוצאות</a>
+      </p>
+
+      <article class="recipe" id="recipe-article">
+
+        <!-- ===== ראש המתכון ===== -->
+        <header class="recipe-hero">
+          <img src="images/logo.svg" alt="" class="recipe-image" id="recipe-image">
+
+          <div class="recipe-hero-text">
+            <div class="hero-tags" id="recipe-tags"></div>
+
+            <h1 id="recipe-title"></h1>
+            <p class="recipe-desc" id="recipe-desc"></p>
+
+            <ul class="recipe-facts">
+              <li><span class="fact-label">זמן הכנה</span><span class="fact-value" id="fact-time"></span></li>
+              <li><span class="fact-label">רמת קושי</span><span class="fact-value" id="fact-difficulty"></span></li>
+              <li><span class="fact-label">מנות</span><span class="fact-value" id="fact-servings"></span></li>
+              <li id="fact-match-item"><span class="fact-label">התאמה</span><span class="fact-value match-value" id="fact-match"></span></li>
+            </ul>
+
+            <div class="recipe-actions">
+              <button type="button" class="btn btn-primary" id="save-recipe-btn">♡ שמירה למועדפים</button>
+              <a href="results.html" class="btn btn-secondary">→ חזרה לתוצאות</a>
+            </div>
+          </div>
+        </header>
+
+        <div class="recipe-content">
+
+          <!-- ===== מצרכים, עם סימון מה יש ומה חסר ===== -->
+          <section class="card ingredients" aria-labelledby="ingredients-title">
+            <h2 id="ingredients-title">מצרכים</h2>
+
+            <div id="match-box">
+              <div class="match-bar">
+                <div class="match-bar-fill" id="match-bar-fill"></div>
+              </div>
+              <p class="match-text" id="match-text"></p>
+            </div>
+
+            <ul class="ingredient-list" id="ingredient-list"></ul>
+
+            <h3 class="basics-title">מרכיבי יסוד (לא נספרים בהתאמה)</h3>
+            <ul class="basics-list" id="basics-list"></ul>
+
+            <p class="tip"><strong>טיפ:</strong> <span id="recipe-tip"></span></p>
+          </section>
+
+          <!-- ===== שלבי הכנה ===== -->
+          <section class="card steps" aria-labelledby="steps-title">
+            <h2 id="steps-title">אופן ההכנה</h2>
+            <ol class="steps-list" id="steps-list"></ol>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== אזור תחתון (רכיב משותף) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>מה במקרר? – מבשלים ממה שיש, זורקים פחות</p>
+      <p>&copy; 2026 מאיה נאור, סיון שמש, ליאל בליה</p>
+    </div>
+  </footer>
+</body>
+</html>

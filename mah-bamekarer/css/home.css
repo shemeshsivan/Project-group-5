@@ -1,0 +1,218 @@
+/* =========================================================
+   home.css – עמוד הבית / חיפוש
+   ========================================================= */
+
+.hero {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.hero h1 {
+  color: var(--color-orange);
+}
+
+.search-form {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* כל שלב בטופס מופרד בקו עדין */
+.form-step {
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.form-step h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* עיגול מספור השלב */
+.step-num {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-mustard);
+  color: #3A2A00;
+  font-size: 1rem;
+}
+
+/* שדה חיפוש + כפתור הוספה באותה שורה */
+.ingredient-search {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.ingredient-search input {
+  flex: 1;
+}
+
+/* קופסת המרכיבים שנבחרו */
+.selected-box {
+  background-color: var(--color-green-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.selected-box .field-label {
+  margin-top: 0;
+}
+
+.selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.selected-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius-pill);
+  padding: 4px 6px 4px 14px;
+  font-weight: 500;
+  /* אנימציה קטנה בהופעת מרכיב חדש */
+  animation: pop-in 0.25s ease-out;
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-red-light);
+  color: var(--color-red);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: var(--color-red);
+  color: #fff;
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* סוג ארוחה + סגנון מנה זה לצד זה */
+.options-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.submit-row {
+  text-align: center;
+}
+
+.submit-row .form-hint {
+  margin-top: var(--space-sm);
+}
+
+/* נייד */
+@media (max-width: 768px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .submit-row .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .ingredient-search {
+    flex-direction: column;
+  }
+}
+
+/* הודעה כשרשימת המרכיבים ריקה (נוצרת ע"י home.js) */
+.empty-hint {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* =========================================================
+   "איך מחושב אחוז ההתאמה?" – שלושה שלבים בכרטיסים
+   ========================================================= */
+.how-it-works {
+  max-width: 860px;
+  margin: var(--space-xl) auto 0;
+}
+
+.how-it-works h2 {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.how-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.how-steps li {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* העיגול הממוספר של כל שלב */
+.how-num {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: var(--space-sm);
+  border-radius: 50%;
+  background-color: var(--color-green);
+  color: #fff;
+  font-weight: 700;
+}
+
+.how-steps strong {
+  display: block;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+@media (max-width: 768px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* הודעה על מרכיבים שהוסרו בגלל העדפה תזונתית */
+.diet-note {
+  display: none;                 /* מוצג ע"י js/home.js כשמרכיבים הוסרו */
+  background-color: var(--color-mustard-light);
+  color: #6B4E00;
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 0 var(--space-sm);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תוצאות החיפוש | מה במקרר?</title>
+  <!-- גופן Rubik מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/results.css">
+  <!-- JavaScript חיצוני; defer = הקוד ירוץ אחרי שכל ה-HTML נטען -->
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/results.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== כותרת עליונה ותפריט ניווט (רכיב משותף) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="home.html">
+        <img src="images/logo.svg" alt="">
+        מה במקרר?
+      </a>
+      <!-- כפתור ההמבורגר – מוצג רק בנייד, פותח וסוגר את התפריט (js/common.js) -->
+      <button type="button" class="menu-button" id="menu-button" aria-label="פתיחת התפריט">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html">חיפוש מתכונים</a></li>
+          <li><a href="results.html" aria-current="page">תוצאות אחרונות</a></li>
+          <li><a href="profile.html">המועדפים והפרופיל שלי</a></li>
+          <li><a href="index.html" class="nav-logout" id="logout-link">התנתקות</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ===== סיכום החיפוש שנשלח לשרת ===== -->
+      <section class="search-summary card" aria-labelledby="results-title">
+        <div>
+          <h1 id="results-title" class="page-title">מתכונים שאפשר להכין עכשיו</h1>
+          <p class="summary-line">
+            <strong>המרכיבים שלך:</strong>
+            <span class="summary-tags" id="summary-ingredients"></span>
+          </p>
+          <p class="summary-line">
+            <strong>הוגדר בחיפוש:</strong>
+            <span class="summary-tags" id="summary-settings"></span>
+          </p>
+        </div>
+        <a href="home.html" class="btn btn-secondary">שינוי החיפוש</a>
+      </section>
+
+      <!-- ===== הסבר על חישוב אחוז ההתאמה ===== -->
+      <section class="match-explain" aria-labelledby="explain-title">
+        <h2 id="explain-title">איך מחושב אחוז ההתאמה?</h2>
+        <p class="formula">אחוז התאמה = (מרכיבי המתכון שיש לך ÷ כל מרכיבי המתכון) × 100</p>
+        <ul>
+          <li>מרכיבי יסוד – <strong>מים, מלח, פלפל שחור, שמן ותבלינים</strong> – אינם נספרים.</li>
+          <li><strong>תוצאות ראשיות:</strong> התאמה של 70% ומעלה, מהגבוהה לנמוכה.</li>
+          <li><strong>הצעות קרובות:</strong> רק אם יש פחות מ-3 תוצאות ראשיות – עד 3 מתכונים מתחת ל-70%, עם סימון מה חסר.</li>
+        </ul>
+      </section>
+
+      <div class="results-layout">
+
+        <!-- ===== סרגל סינון צדדי =====
+             הסינון מתבצע בדפדפן על התוצאות שכבר התקבלו (בלי בקשה חדשה לשרת) -->
+        <aside class="filters card" aria-labelledby="filters-title">
+          <h2 id="filters-title">סינון ומיון התוצאות</h2>
+          <p class="form-hint filters-note">הסינון מתעדכן מיד על התוצאות שבמסך. כדי לשנות מרכיבים או העדפות תזונתיות – "שינוי החיפוש".</p>
+
+          <form id="filter-form">
+            <fieldset>
+              <legend>סוג ארוחה</legend>
+              <div class="check-list check-list-column">
+                <label><input type="checkbox" name="meal" value="breakfast" checked> בוקר</label>
+                <label><input type="checkbox" name="meal" value="lunch" checked> צהריים</label>
+                <label><input type="checkbox" name="meal" value="dinner" checked> ערב</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>רמת קושי</legend>
+              <div class="check-list check-list-column">
+                <label><input type="checkbox" name="difficulty" value="easy" checked> קל</label>
+                <label><input type="checkbox" name="difficulty" value="medium" checked> בינוני</label>
+                <label><input type="checkbox" name="difficulty" value="hard" checked> מאתגר</label>
+              </div>
+            </fieldset>
+
+            <!-- סליידר אחד, עם תווית, ערך נוכחי והסבר -->
+            <div class="form-group range-group">
+              <label for="max-time">זמן הכנה מקסימלי</label>
+              <input type="range" id="max-time" name="maxTime" min="10" max="90" step="5" value="90">
+              <div class="range-scale">
+                <span>10 דק'</span>
+                <span class="range-value" id="max-time-value">עד 90 דקות</span>
+                <span>90 דק'</span>
+              </div>
+              <small class="form-hint">יוצגו רק מתכונים שזמן ההכנה שלהם עד הערך שנבחר.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="sort-by">מיון לפי</label>
+              <select id="sort-by" name="sort">
+                <option value="match">אחוז התאמה (גבוה לנמוך)</option>
+                <option value="time">זמן הכנה (קצר לארוך)</option>
+                <option value="difficulty">רמת קושי (קל לקשה)</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-filters" class="btn btn-secondary btn-block">איפוס הסינון</button>
+          </form>
+        </aside>
+
+        <!-- ===== אזור התוצאות ===== -->
+        <div class="results-area">
+
+          <section aria-labelledby="main-results-title">
+            <div class="results-header">
+              <h2 id="main-results-title">התאמה של 70% ומעלה</h2>
+              <p class="results-count" id="results-count"></p>
+            </div>
+            <div class="recipe-grid" id="results-grid">
+              <!-- הכרטיסים נבנים ע"י js/results.js לפי החיפוש -->
+            </div>
+            <!-- הודעת מצב ריק – הטקסט נכתב ומוצג ע"י js/results.js -->
+            <p class="empty-message" id="empty-message"></p>
+          </section>
+
+          <!-- ===== הצעות קרובות – מוצגות רק כשיש פחות מ-3 תוצאות ראשיות ===== -->
+          <section class="near-results" id="near-results" aria-labelledby="near-title">
+            <div class="results-header">
+              <h2 id="near-title">הצעות קרובות</h2>
+            </div>
+            <p class="near-note" id="near-note"></p>
+            <div class="recipe-grid" id="near-grid">
+              <!-- הכרטיסים נבנים ע"י js/results.js -->
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== אזור תחתון (רכיב משותף) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>מה במקרר? – מבשלים ממה שיש, זורקים פחות</p>
+      <p>&copy; 2026 מאיה נאור, סיון שמש, ליאל בליה</p>
+    </div>
+  </footer>
+</body>
+</html>
