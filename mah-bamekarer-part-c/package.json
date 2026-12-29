@@ -1,0 +1,15 @@
+{
+  "name": "mah-bamekarer",
+  "version": "1.0.0",
+  "description": "מה במקרר? - פרויקט הקורס בניית מערכות מבוססות WEB, חלק ג'",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "setup-db": "node --env-file=.env database/setup.js",
+    "start": "node --env-file=.env app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.11.0"
+  }
+}
